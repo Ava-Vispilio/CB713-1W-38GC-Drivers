@@ -1,0 +1,544 @@
+#
+# Copyright 2018 The Chromium OS Authors. All rights reserved.
+#
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+touch-common: &touch_common
+  $fw_root: "/lib/firmware"
+  $fw_dest: "/opt/google/touch/firmware"
+
+fingerprint-common: &fingerprint_common
+  $fp-sensor-location: "keyboard-bottom-right"
+  $fp-board-name: "nami_fp"
+
+base-config: &base_config
+  arc:
+    build-properties:
+      product: "nami"
+      device: "nami_cheets"
+      marketing-name: "{{$marketing-name}}"
+      metrics-tag: "{{$device-name}}"
+  name: "{{$device-name}}"
+  brand-code: "{{$brand-code}}"
+  identity:
+    frid: "Google_Nami"
+    sku-id: "{{$sku-id}}"
+  oem-id: "{{$oem-id}}"
+  fingerprint:
+    $fp-sensor-location: "none"
+    $fp-board-name: ""
+    sensor-location: "{{$fp-sensor-location}}"
+    board: "{{$fp-board-name}}"
+  firmware: &firmware_common
+    bcs-overlay: "overlay-nami-private"
+    image-name: "{{$device-name}}"
+    build-targets:
+      coreboot: "nami"
+      ec: "nami"
+      ec-extras: [ "nami_fp" ]
+      depthcharge: "nami"
+      libpayload: "nami"
+  firmware-signing:
+    key-id: "{{$key-id}}"
+    signature-id: "{{$device-name}}"
+  resource:
+    ac:
+      default-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-performance: {}
+      battery-saver-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-power: {}
+        cpu-offline:
+          smt: {}
+    dc:
+      default-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-performance: {}
+      battery-saver-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-power: {}
+        cpu-offline:
+          smt: {}
+
+akali-config: &akali_config
+  $oem-id: "1"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.145.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.145.0.tbz2"
+    main-rw-image: "bcs://Nami.10775.145.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/187.0_2.0.bin"
+        destination: "{{$fw_dest}}/187.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_187.0.bin"
+
+akali360-config: &akali360_config
+  $oem-id: "1"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.145.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.145.0.tbz2"
+    main-rw-image: "bcs://Nami.10775.145.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/187.0_2.0.bin"
+        destination: "{{$fw_dest}}/187.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_187.0.bin"
+      - source: "touch/elan/1e32_111e.bin"
+        destination: "{{$fw_dest}}/1e32_111e.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1e32.bin"
+      - source: "touch/elan/1e34_111f.bin"
+        destination: "{{$fw_dest}}/1e34_111f.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1e34.bin"
+      - source: "touch/wacom/66_5714.hex"
+        destination: "{{$fw_dest}}/66_5714.hex"
+        symlink: "{{$fw_root}}/wacom2_firmware_oem{{$oem-id}}_745e_2c34.hex"
+      - source: "touch/wacom/66_5714.hex"
+        destination: "{{$fw_dest}}/66_5714.hex"
+        symlink: "{{$fw_root}}/wacom2_firmware_oem{{$oem-id}}_832c_0508.hex"
+
+bard-config: &bard_config
+  $oem-id: "1"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.108.2.tbz2"
+    main-ro-image: "bcs://Nami.10775.108.2.tbz2"
+    main-rw-image: "bcs://Nami.10775.108.85.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/191.0_1.0.bin"
+        destination: "{{$fw_dest}}/191.0_1.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_191.0.bin"
+      - source: "touch/elan/1e36_5942.bin"
+        destination: "{{$fw_dest}}/1e36_5942.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1e36.bin"
+      - source: "touch/elan/1e35_5902.bin"
+        destination: "{{$fw_dest}}/1e35_5902.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1e35.bin"
+
+ekko-config: &ekko_config
+  $oem-id: "1"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.108.2.tbz2"
+    main-ro-image: "bcs://Nami.10775.108.2.tbz2"
+    main-rw-image: "bcs://Nami.10775.108.85.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/191.0_1.0.bin"
+        destination: "{{$fw_dest}}/191.0_1.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_191.0.bin"
+      - source: "touch/raydium/raydium_0xa2221842_1.2.fw"
+        destination: "{{$fw_dest}}/raydium_0xa2221842_1.2.fw"
+        symlink: "{{$fw_root}}/raydium_0xa2221842.fw"
+  resource:
+    ac:
+      default-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-performance: {}
+      battery-saver-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-power: {}
+    dc:
+      default-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-performance: {}
+      battery-saver-power-preferences:
+        governor:
+          powersave: {}
+        epp:
+          balance-power: {}
+
+nami-config: &nami_config
+  $oem-id: "6"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.19.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.19.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/2e05_5714.bin"
+        destination: "{{$fw_dest}}/2e05_5714.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e05.bin"
+      - source: "touch/elan/184.0_1.0.bin"
+        destination: "{{$fw_dest}}/184.0_1.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_184.0.bin"
+
+pantheon-firmware-common: &pantheon_firmware_common
+  <<: *firmware_common
+  ec-ro-image: "bcs://Nami_EC.10775.108.31.tbz2"
+  main-ro-image: "bcs://Nami.10775.108.31.tbz2"
+  main-rw-image: "bcs://Nami.10775.108.64.tbz2"
+  no-firmware: false
+
+pantheon-config: &pantheon_config
+  $oem-id: "5"
+  <<: *base_config
+  firmware: *pantheon_firmware_common
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/202.0_3.0.bin"
+        destination: "{{$fw_dest}}/202.0_3.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_202.0.bin"
+      - source: "touch/synaptics/CD84_1.3.2790674.bin"
+        destination: "{{$fw_dest}}/CD84_1.3.2790674.bin"
+        symlink: "{{$fw_root}}/hid-06CB_CD84"
+      - source: "touch/synaptics/19F2_0.0.2851796.bin"
+        destination: "{{$fw_dest}}/19F2_0.0.2851796.bin"
+        symlink: "{{$fw_root}}/hid-06CB_19F2"
+      - source: "touch/synaptics/19F3_0.0.2822726.bin"
+        destination: "{{$fw_dest}}/19F3_0.0.2822726.bin"
+        symlink: "{{$fw_root}}/hid-06CB_19F3"
+      - source: "touch/synaptics/19F4_0.0.2822727.bin"
+        destination: "{{$fw_dest}}/19F4_0.0.2822727.bin"
+        symlink: "{{$fw_root}}/hid-06CB_19F4"
+
+pyke-config: &pyke_config
+  $oem-id: "5"
+  <<: *base_config
+  firmware: *pantheon_firmware_common
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/163.0_2.0.bin"
+        destination: "{{$fw_dest}}/163.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_163.0.bin"
+      - source: "touch/synaptics/CDE1_1.3.2953899.bin"
+        destination: "{{$fw_dest}}/CDE1_1.3.2953899.bin"
+        symlink: "{{$fw_root}}/hid-06CB_CDE1"
+      - source: "touch/elan/1f0f_1513.bin"
+        destination: "{{$fw_dest}}/1f0f_1513.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1f0f.bin"
+      - source: "touch/elan/1f80_1513.bin"
+        destination: "{{$fw_dest}}/1f80_1513.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1f80.bin"
+      - source: "touch/elan/1f82_1513.bin"
+        destination: "{{$fw_dest}}/1f82_1513.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1f82.bin"
+      - source: "touch/elan/1f83_1513.bin"
+        destination: "{{$fw_dest}}/1f83_1513.bin"
+        symlink: "{{$fw_root}}/elants_i2c_1f83.bin"
+      - source: "touch/elan/32b1_1512.bin"
+        destination: "{{$fw_dest}}/32b1_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_32b1.bin"
+      - source: "touch/elan/326d_1512.bin"
+        destination: "{{$fw_dest}}/326d_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_326d.bin"
+
+sona-config: &sona_config
+  $oem-id: "4"
+  <<: *base_config
+  branding:
+    oem-name: "HP"
+  cros-healthd:
+    battery:
+      has-smart-battery-info: true
+    cached-vpd:
+      has-sku-number: true
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.123.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.123.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/201.0_2.0.bin"
+        destination: "{{$fw_dest}}/201.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_201.0.bin"
+      - source: "touch/elan/2e75_1512.bin"
+        destination: "{{$fw_dest}}/2e75_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e75.bin"
+      - source: "touch/elan/2e60_1512.bin"
+        destination: "{{$fw_dest}}/2e60_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e60.bin"
+      - source: "touch/elan/2e73_1512.bin"
+        destination: "{{$fw_dest}}/2e73_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e73.bin"
+      - source: "touch/elan/2e74_1512.bin"
+        destination: "{{$fw_dest}}/2e74_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e74.bin"
+      - source: "touch/elan/2e61_1512.bin"
+        destination: "{{$fw_dest}}/2e61_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e61.bin"
+      - source: "touch/elan/2fe6_1512.bin"
+        destination: "{{$fw_dest}}/2fe6_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2fe6.bin"
+      - source: "touch/elan/2fe8_1512.bin"
+        destination: "{{$fw_dest}}/2fe8_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2fe8.bin"
+      - source: "touch/elan/2fe7_1512.bin"
+        destination: "{{$fw_dest}}/2fe7_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2fe7.bin"
+      - source: "touch/elan/33a7_1512.bin"
+        destination: "{{$fw_dest}}/33a7_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_33a7.bin"
+      - source: "touch/elan/33a8_1512.bin"
+        destination: "{{$fw_dest}}/33a8_1512.bin"
+        symlink: "{{$fw_root}}/elants_i2c_33a8.bin"
+  ui:
+    apps:
+      extra-web-apps-dir: "{{$device-name}}"
+
+syndra-config: &syndra_config
+  $oem-id: "4"
+  <<: *base_config
+  branding:
+    oem-name: "HP"
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.175.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.175.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/2fae_5948.bin"
+        destination: "{{$fw_dest}}/2fae_5948.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2fae.bin"
+      - source: "touch/elan/230.0_2.0.bin"
+        destination: "{{$fw_dest}}/230.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_230.0.bin"
+      - source: "touch/elan/2f86_5904.bin"
+        destination: "{{$fw_dest}}/2f86_5904.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2f86.bin"
+      - source: "touch/g2/PID_D04D_R00.04.13016.bin"
+        destination: "{{$fw_dest}}/PID_D04D_R00.04.13016.bin"
+        symlink: "{{$fw_root}}/g2touch.bin"
+  ui:
+    apps:
+      extra-web-apps-dir: "{{$device-name}}"
+
+vayne-config: &vayne_config
+  $oem-id: "3"
+  <<: *base_config
+  firmware:
+    <<: *firmware_common
+    ec-ro-image: "bcs://Nami_EC.10775.19.0.tbz2"
+    main-ro-image: "bcs://Nami.10775.19.0.tbz2"
+    main-rw-image: "bcs://Nami.10775.123.0.tbz2"
+    no-firmware: false
+  touch:
+    <<: *touch_common
+    files:
+      - source: "touch/elan/186.0_2.0.bin"
+        destination: "{{$fw_dest}}/186.0_2.0.bin"
+        symlink: "{{$fw_root}}/elan_i2c_186.0.bin"
+      - source: "touch/elan/2e31_5715.bin"
+        destination: "{{$fw_dest}}/2e31_5715.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e31.bin"
+      - source: "touch/elan/2e30_5717.bin"
+        destination: "{{$fw_dest}}/2e30_5717.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e30.bin"
+      - source: "touch/elan/2e05_5716.bin"
+        destination: "{{$fw_dest}}/2e05_5716.bin"
+        symlink: "{{$fw_root}}/elants_i2c_2e05.bin"
+      - source: "touch/wacom/53_5490.hex"
+        destination: "{{$fw_dest}}/53_5490.hex"
+        symlink: "{{$fw_root}}/wacom2_firmware_53.hex"
+      - source: "touch/wacom/4e_5458.hex"
+        destination: "{{$fw_dest}}/4e_5458.hex"
+        symlink: "{{$fw_root}}/wacom2_firmware_4e.hex"
+
+chromeos:
+  devices:
+    - $device-name: "akali"
+      products:
+        - $marketing-name: "Acer Chromebook 13 (CB713-1W)"
+          $brand-code: "KXUH"
+          $key-id: "AKALI"
+      skus:
+        - $sku-id: 0x29e1
+          config: *akali_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x2861
+          config: *akali_config
+    - $device-name: "akali360"
+      products:
+        - $marketing-name: "Acer Chromebook Spin 13 (CP713-1WN)"
+          $brand-code: "SOCA"
+          $key-id: "AKALI"
+      skus:
+        - $sku-id: 0x2be7
+          config: *akali360_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x2a67
+          config: *akali360_config
+    - $device-name: "nami"
+      products:
+        - $marketing-name: "TBD"
+          $brand-code: "ZZCR"
+          $key-id: "DEFAULT"
+      skus:
+        - $sku-id: 0x3a7b
+          config:
+          config: *nami_config
+    - $device-name: "pantheon"
+      products:
+        - $marketing-name: "Lenovo Yoga C630 Chromebook"
+          $brand-code: "CBUY"
+          $key-id: "PANTHEON"
+      skus:
+        - $sku-id: 0x3f62
+          config: *pantheon_config
+        - $sku-id: 0x3f63
+          config: *pantheon_config
+        - $sku-id: 0x3f67
+          config: *pantheon_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x3e63
+          config: *pantheon_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x3e67
+          config: *pantheon_config
+        - $sku-id: 0x100bf62
+          config: *pyke_config
+        - $sku-id: 0x100bf63
+          config: *pyke_config
+    - $device-name: "sona"
+      products:
+        - $marketing-name: "HP Chromebook x360 14"
+          $brand-code: "HFRG"
+          $key-id: "SONA"
+      skus:
+        - $sku-id: 0x3ae2
+          config: *sona_config
+        - $sku-id: 0x3ae3
+          config: *sona_config
+    - $device-name: "syndra"
+      products:
+        - $marketing-name: "HP Chromebook 15"
+          $brand-code: "GJZV"
+          $key-id: "SONA"
+      skus:
+        - $sku-id: 0x2bc63
+          config: *syndra_config
+        - $sku-id: 0x2bc62
+          config: *syndra_config
+        - $sku-id: 0x2bc61
+          config: *syndra_config
+        - $sku-id: 0x2bc60
+          config: *syndra_config
+        - $sku-id: 0x6bc63
+          config: *syndra_config
+        - $sku-id: 0x6bc62
+          config: *syndra_config
+        - $sku-id: 0x6bc61
+          config: *syndra_config
+        - $sku-id: 0x6bc60
+          config: *syndra_config
+    - $device-name: "vayne"
+      products:
+        - $marketing-name: "Dell Inspiron Chromebook 14 2-in-1 (7486)"
+          $brand-code: "NPEC"
+          $key-id: "VAYNE"
+      skus:
+        - $sku-id: 0x3a67
+          config: *vayne_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x3a63
+          config: *vayne_config
+# TODO (EVT only, to be removed)
+        - $sku-id: 0x3a7f
+          config: *vayne_config
+    - $device-name: "ekko"
+      products:
+        - $marketing-name: "Acer Chromebook 714 (CB714-1W/CB714-1WT)"
+          $brand-code: "MNZG"
+          $key-id: "AKALI"
+      skus:
+        - $sku-id: 0x10118e3
+          config:
+            <<: *fingerprint_common
+            <<: *ekko_config
+        - $sku-id: 0x10018e3
+          config: *ekko_config
+        - $sku-id: 0x10118e1
+          config:
+            <<: *fingerprint_common
+            <<: *ekko_config
+        - $sku-id: 0x10018e1
+          config: *ekko_config
+        - $sku-id: 0x10118e2
+          config:
+            <<: *fingerprint_common
+            <<: *ekko_config
+        - $sku-id: 0x10018e2
+          config: *ekko_config
+        - $sku-id: 0x10118e0
+          config:
+            <<: *fingerprint_common
+            <<: *ekko_config
+        - $sku-id: 0x10018e0
+          config: *ekko_config
+    - $device-name: "bard"
+      products:
+        - $marketing-name: "Acer Chromebook 715 (CB715-1W/CB715-1WT)"
+          $brand-code: "CYQR"
+          $key-id: "AKALI"
+      skus:
+        - $sku-id: 0x1019ce3
+          config:
+            <<: *fingerprint_common
+            <<: *bard_config
+        - $sku-id: 0x1009ce3
+          config: *bard_config
+        - $sku-id: 0x1019ce1
+          config:
+            <<: *fingerprint_common
+            <<: *bard_config
+            touch:
+              <<: *touch_common
+              files:
+                - source: "touch/elan/191.0_1.0.bin"
+                  destination: "{{$fw_dest}}/191.0_1.0.bin"
+                  symlink: "{{$fw_root}}/elan_i2c_191.0.bin"
+                - source: "touch/elan/1e36_5942.bin"
+                  destination: "{{$fw_dest}}/1e36_5942.bin"
+                  symlink: "{{$fw_root}}/elants_i2c_1e36.bin"
+                - source: "touch/elan/1e35_5902.bin"
+                  destination: "{{$fw_dest}}/1e35_5902.bin"
+                  symlink: "{{$fw_root}}/elants_i2c_1e35.bin"
+        - $sku-id: 0x1009ce1
+          config: *bard_config
+        - $sku-id: 0x1009ce0
+          config: *bard_config
+        - $sku-id: 0x1009ce2
+          config: *bard_config
+        - $sku-id: 0x1019ce0
+          config: *bard_config
+        - $sku-id: 0x1019ce2
+          config: *bard_config

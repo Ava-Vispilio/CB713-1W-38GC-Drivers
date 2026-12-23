@@ -1,0 +1,17 @@
+total 1412
+drwxr-xr-x.  3 root root   4096 Jul 10  2025 .
+drwxr-xr-x.  3 root root   4096 Jul 10  2025 ..
+drwxr-xr-x. 10 root root   4096 Jul 10  2025 kernel
+-rw-r--r--.  1 root root 373343 Jul 10  2025 modules.alias
+-rw-r--r--.  1 root root 366640 Jul 10  2025 modules.alias.bin
+-rw-r--r--.  1 root root  21721 Jul 10  2025 modules.builtin
+-rw-r--r--.  1 root root  15981 Jul 10  2025 modules.builtin.alias.bin
+-rw-r--r--.  1 root root  23577 Jul 10  2025 modules.builtin.bin
+-rw-r--r--.  1 root root 112505 Jul 10  2025 modules.builtin.modinfo
+-rw-r--r--.  1 root root  45458 Jul 10  2025 modules.dep
+-rw-r--r--.  1 root root  64218 Jul 10  2025 modules.dep.bin
+-rw-r--r--.  1 root root    157 Jul 10  2025 modules.devname
+-rw-r--r--.  1 root root  18475 Jul 10  2025 modules.order
+-rw-r--r--.  1 root root     82 Jul 10  2025 modules.softdep
+-rw-r--r--.  1 root root 153719 Jul 10  2025 modules.symbols
+-rw-r--r--.  1 root root 182503 Jul 10  2025 modules.symbols.bin
